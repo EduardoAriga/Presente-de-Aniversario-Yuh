@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Universo 💫</title>
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body class="universe-body">
+    
+    <video class="input_video" playsinline webkit-playsinline muted autoplay></video>
+    
+    <div id="webgl-container"></div>
+    <div id="slideshow-bg"></div>
+    
+    <div id="slideshow-container" class="hidden">
+        <img id="current-photo" src="" alt="Nossa Memória">
+    </div>
+
+    <button id="btn-restart" class="btn-premium absolute-center hidden">Recomeçar 💛</button>
+    <div id="gesture-hint">Toque na tela para a música tocar. Mão Aberta: Ampliar | Pinça: Fotos</div>
+
+    <audio id="universe-music" loop><source src="assets/universo.mp3" type="audio/mpeg"></audio>
+
+    <script type="module">
+        import { initScene } from './js/three-scene.js';
+        import { initGestures } from './js/gestures.js';
+        
+        window.addEventListener('DOMContentLoaded', async () => {
+            const sceneControllers = await initScene();
+            initGestures(sceneControllers);
+
+            const music = document.getElementById('universe-music');
+            window.addEventListener('click', () => {
+                if (music.paused) { music.volume = 0.4; music.play(); }
+                document.getElementById('gesture-hint').style.opacity = '0.3';
+            }, { once: true });
+        });
+    </script>
+</body>
+</html>

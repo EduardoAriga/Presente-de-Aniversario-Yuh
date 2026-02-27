@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Você, Meu Amor 💛</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <div id="preloader">
+        <div class="pulsing-heart">💛</div>
+        <p id="loading-text">Preparando o nosso universo...</p>
+        <button id="btn-enter" class="btn-premium hidden">Entrar</button>
+    </div>
+
+    <audio id="bg-music" loop><source src="assets/tevivo.mp3" type="audio/mpeg"></audio>
+
+    <div id="stars-background"></div>
+    <canvas id="heart-waterfall"></canvas>
+
+    <main class="container hidden" id="main-content">
+        <section class="hero" id="hero">
+            <h1 class="glow-text">Feliz Aniversário, Meu Amor 💛</h1>
+            <p class="scroll-hint">Role para baixo</p>
+        </section>
+
+        <section class="letter-section">
+            <div class="letter-box">
+                <p id="typewriter-text"></p><span class="cursor">|</span>
+            </div>
+        </section>
+
+        <section class="counter-section">
+            <h2 class="section-title">Nosso Tempo Juntos</h2>
+            <div id="counter-grid" class="counter-grid"></div>
+        </section>
+
+        <section class="quiz-section">
+            <h2 class="section-title">Um Pequeno Desafio...</h2>
+            <div id="quiz-container">
+                <p id="question-text"></p>
+                <div id="options-container" class="options"></div>
+            </div>
+            <div id="quiz-feedback"></div>
+            <button id="btn-universe" class="btn-premium hidden" onclick="window.location.href='universe.html'">
+                Descobrir Nosso Universo 💫
+            </button>
+        </section>
+    </main>
+
+    <script src="js/bg-hearts.js"></script>
+    <script src="js/counter.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

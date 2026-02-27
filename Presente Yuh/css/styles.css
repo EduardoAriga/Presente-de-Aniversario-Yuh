@@ -1,0 +1,76 @@
+:root { --bg-dark: #050505; --gold: #FFD700; --gold-glow: rgba(255, 215, 0, 0.4); --font-main: 'Helvetica Neue', Arial, sans-serif; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg-dark); color: #fff; font-family: var(--font-main); overflow-x: hidden; line-height: 1.6; }
+
+#preloader { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: 1s; }
+#preloader.fade-out { opacity: 0; visibility: hidden; }
+.pulsing-heart { font-size: 4rem; animation: pulse 1.5s infinite; filter: drop-shadow(0 0 20px rgba(255,215,0,0.5)); }
+#loading-text { color: var(--gold); font-size: 1.2rem; letter-spacing: 2px; margin: 20px 0; }
+
+#stars-background { position: fixed; inset: 0; background: radial-gradient(ellipse at bottom, #1B1811 0%, #050505 100%); z-index: -2; }
+#heart-waterfall { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.6; }
+
+.container { max-width: 900px; margin: 0 auto; padding: 0 2rem; position: relative; }
+section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 4rem 0; text-align: center; }
+.glow-text { font-size: clamp(2.5rem, 8vw, 4.5rem); color: var(--gold); text-shadow: 0 0 25px var(--gold-glow); opacity: 0; }
+.scroll-hint { margin-top: 2rem; color: rgba(255,255,255,0.3); font-size: 0.9rem; animation: pulse 2s infinite; }
+
+.letter-box { background: rgba(15, 15, 15, 0.75); padding: clamp(2rem, 5vw, 4rem); border-radius: 20px; border: 1px solid rgba(255,215,0,0.15); backdrop-filter: blur(12px); text-align: left; font-size: 1.15rem; box-shadow: 0 20px 60px rgba(0,0,0,0.6); max-width: 800px; }
+.cursor { color: var(--gold); animation: blink 1s infinite; }
+
+.section-title { color: var(--gold); margin-bottom: 3.5rem; font-size: 2.2rem; letter-spacing: 3px; text-transform: uppercase; }
+.counter-grid { display: flex; flex-wrap: nowrap; justify-content: center; gap: 8px; width: 100%; max-width: 800px; }
+.counter-card { background: rgba(255, 215, 0, 0.05); border: 1px solid rgba(255,215,0,0.15); padding: 1rem 0.5rem; border-radius: 12px; flex: 1; text-align: center; min-width: 0; }
+.counter-val { font-size: clamp(1.2rem, 4vw, 2.5rem); color: var(--gold); font-weight: bold; }
+.counter-label { font-size: clamp(0.6rem, 2vw, 0.9rem); text-transform: uppercase; opacity: 0.7; margin-top: 5px; }
+
+#quiz-container { background: rgba(10, 10, 10, 0.6); padding: 3.5rem; border-radius: 24px; border: 1px solid rgba(255, 215, 0, 0.2); backdrop-filter: blur(15px); max-width: 650px; width: 100%; box-shadow: 0 25px 50px rgba(0,0,0,0.6); }
+#question-text { font-size: 1.5rem; margin-bottom: 2.5rem; color: #fff; font-weight: 500; line-height: 1.4; }
+.options { display: flex; flex-direction: column; gap: 16px; }
+.quiz-btn { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 215, 0, 0.15); color: #fff; padding: 14px 20px; border-radius: 16px; font-size: 1.15rem; cursor: pointer; transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); text-align: left; display: flex; align-items: center; position: relative; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.quiz-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,215,0,0.1), transparent); transition: left 0.6s ease; }
+.quiz-letter { background: rgba(255, 215, 0, 0.1); color: var(--gold); min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 18px; font-weight: bold; font-size: 1.1rem; border: 1px solid rgba(255, 215, 0, 0.3); transition: 0.3s; }
+.quiz-text { flex: 1; }
+.quiz-btn:hover { background: rgba(255, 215, 0, 0.08); border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 10px 25px rgba(255, 215, 0, 0.15); }
+.quiz-btn:hover::before { left: 100%; }
+.quiz-btn:hover .quiz-letter { background: var(--gold); color: #000; }
+.quiz-btn.correct { background: rgba(46, 204, 113, 0.15) !important; border-color: #2ecc71 !important; color: #2ecc71 !important; box-shadow: 0 0 25px rgba(46, 204, 113, 0.2) !important; }
+.quiz-btn.correct .quiz-letter { background: #2ecc71 !important; color: #000 !important; border-color: #2ecc71 !important; }
+.quiz-btn.wrong { background: rgba(231, 76, 60, 0.15) !important; border-color: #e74c3c !important; color: #e74c3c !important; transform: translateX(10px); }
+.quiz-btn.wrong .quiz-letter { background: #e74c3c !important; color: #000 !important; border-color: #e74c3c !important; }
+
+.btn-premium { background: transparent; border: 2px solid var(--gold); color: var(--gold); padding: 20px 45px; font-size: 1.1rem; cursor: pointer; border-radius: 50px; transition: 0.5s; box-shadow: 0 0 15px var(--gold-glow); text-transform: uppercase; letter-spacing: 2px; margin-top: 20px; }
+.btn-premium:hover { background: var(--gold); color: #000; box-shadow: 0 0 40px var(--gold); transform: scale(1.05); }
+
+.universe-body { overflow: hidden; background: #000; }
+#webgl-container { position: fixed; inset: 0; z-index: 1; }
+#slideshow-bg { position: fixed; inset: 0; background: #000; z-index: 5; opacity: 0; pointer-events: none; transition: 1s ease; }
+#slideshow-bg.active { opacity: 0.96; }
+#slideshow-container { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; width: clamp(300px, 80vw, 500px); height: clamp(300px, 80vw, 500px); border-radius: 20px; overflow: hidden; opacity: 0; box-shadow: 0 0 60px rgba(0,0,0,0.9); }
+#current-photo { width: 100%; height: 100%; object-fit: cover; }
+.absolute-center { position: absolute; top: 80%; left: 50%; transform: translate(-50%, -50%); z-index: 20; }
+#gesture-hint { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10; color: rgba(255,255,255,0.5); font-size: 0.9rem; pointer-events: none; text-align: center; width: 100%; transition: 1s; }
+
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes blink { 50% { opacity: 0; } }
+.hidden { display: none !important; }
+
+/* Câmera Flutuante */
+.input_video {
+    position: fixed !important;
+    bottom: 30px !important;
+    right: 30px !important;
+    width: 130px !important;
+    height: 130px !important;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 20px var(--gold-glow);
+    z-index: 100 !important;
+    transform: scaleX(-1);
+    display: block !important;
+    background-color: #000;
+}
+@media (max-width: 600px) {
+    .input_video { bottom: 20px !important; right: 20px !important; width: 100px !important; height: 100px !important; }
+}
